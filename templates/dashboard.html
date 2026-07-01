@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<!-- KPI Stats Row -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-card-body">
+            <div class="stat-info">
+                <span class="stat-label">Total Products</span>
+                <h3 class="stat-value" id="stat-products">-</h3>
+                <span class="stat-change text-muted">Active in inventory</span>
+            </div>
+            <div class="stat-icon bg-soft-primary">
+                <i class="fa-solid fa-box-open text-primary"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-card-body">
+            <div class="stat-info">
+                <span class="stat-label">Total Transactions</span>
+                <h3 class="stat-value" id="stat-transactions">-</h3>
+                <span class="stat-change text-muted">Purchase logs recorded</span>
+            </div>
+            <div class="stat-icon bg-soft-success">
+                <i class="fa-solid fa-receipt text-success"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-body">
+            <div class="stat-info">
+                <span class="stat-label">Frequent Itemsets</span>
+                <h3 class="stat-value" id="stat-itemsets">-</h3>
+                <span class="stat-change text-muted" id="support-label">Support threshold met</span>
+            </div>
+            <div class="stat-icon bg-soft-warning">
+                <i class="fa-solid fa-diagram-project text-warning"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-card-body">
+            <div class="stat-info">
+                <span class="stat-label">AI Recommendations</span>
+                <h3 class="stat-value" id="stat-rules">-</h3>
+                <span class="stat-change text-muted">Actionable sales insights</span>
+            </div>
+            <div class="stat-icon bg-soft-danger">
+                <i class="fa-solid fa-brain text-danger"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Dashboard Grid Layout -->
+<div class="dashboard-grid">
+    <!-- Left Column: Business Performance Insights -->
+    <div class="card grid-span-2">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Top Product Associations</h2>
+                <p class="card-subtitle">Strongest correlations detected in purchase behavior</p>
+            </div>
+            <a href="/analysis" class="btn btn-outline btn-sm">
+                <span>View Full Analysis</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>If Customer Buys...</th>
+                            <th>They Also Buy...</th>
+                            <th>Likelihood (Conf)</th>
+                            <th>Strength (Lift)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-rules-table">
+                        <tr>
+                            <td colspan="4" class="text-center py-4">
+                                <div class="loader-spinner"></div> Loading analysis patterns...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column: Quick Action Center -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Quick Actions</h2>
+            <p class="card-subtitle">Manage store basket activities</p>
+        </div>
+        <div class="card-body">
+            <div class="quick-actions-list">
+                <a href="/products" class="quick-action-item">
+                    <div class="action-icon bg-soft-primary"><i class="fa-solid fa-plus text-primary"></i></div>
+                    <div class="action-details">
+                        <span class="action-title">Add New Product</span>
+                        <span class="action-desc">Expand catalog items</span>
+                    </div>
+                </a>
+                
+                <a href="/transactions" class="quick-action-item">
+                    <div class="action-icon bg-soft-success"><i class="fa-solid fa-cart-plus text-success"></i></div>
+                    <div class="action-details">
+                        <span class="action-title">Log Transaction</span>
+                        <span class="action-desc">Record a checkout order</span>
+                    </div>
+                </a>
+
+                <a href="/analysis" class="quick-action-item">
+                    <div class="action-icon bg-soft-warning"><i class="fa-solid fa-sliders text-warning"></i></div>
+                    <div class="action-details">
+                        <span class="action-title">Tune MBA Engine</span>
+                        <span class="action-desc">Adjust thresholds & run Apriori</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Layout: Recent Transactions & Popular Items -->
+<div class="dashboard-grid mt-4">
+    <!-- Recent Transactions Card -->
+    <div class="card grid-span-2">
+        <div class="card-header">
+            <h2 class="card-title">Recent Transactions</h2>
+            <p class="card-subtitle">Latest checkouts registered in system</p>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Time Placed</th>
+                            <th>Products Included</th>
+                            <th>Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-tx-table">
+                        <tr>
+                            <td colspan="4" class="text-center py-4">Loading transaction history...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popular Items Card -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Popular Items</h2>
+            <p class="card-subtitle">Most frequently purchased products</p>
+        </div>
+        <div class="card-body">
+            <div class="popular-items-list" id="popular-items-container">
+                <div class="text-center py-4">Analyzing item volumes...</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

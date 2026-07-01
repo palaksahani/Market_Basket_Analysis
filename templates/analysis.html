@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block page_title %}Market Basket Analysis Engine{% endblock %}
+
+{% block content %}
+<div class="analysis-container">
+    <!-- Config Card (Top or Left Column) -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2 class="card-title">Apriori Algorithm Configuration</h2>
+            <p class="card-subtitle">Fine-tune the mathematical thresholds to discover buying patterns</p>
+        </div>
+        <div class="card-body">
+            <form id="analysis-config-form" class="config-grid">
+                <div class="form-group">
+                    <div class="label-info">
+                        <label for="min-support">Minimum Support</label>
+                        <span class="badge" id="support-val">10%</span>
+                    </div>
+                    <input type="range" id="min-support" min="0.01" max="0.5" step="0.01" value="0.10">
+                    <small class="form-text text-muted">Minimum percentage of transactions that must contain the itemset to be considered frequent.</small>
+                </div>
+                
+                <div class="form-group">
+                    <div class="label-info">
+                        <label for="min-confidence">Minimum Confidence</label>
+                        <span class="badge" id="confidence-val">30%</span>
+                    </div>
+                    <input type="range" id="min-confidence" min="0.1" max="1.0" step="0.05" value="0.30">
+                    <small class="form-text text-muted">Minimum probability that a customer buys item B given they purchased item A.</small>
+                </div>
+                
+                <div class="form-actions-flex">
+                    <button type="submit" class="btn btn-primary" id="run-btn">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Run Apriori Engine</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Results Area (2 Column Grid) -->
+    <div class="dashboard-grid">
+        <!-- Association Rules & Frequent Itemsets (Left/Main Column) -->
+        <div class="grid-span-2 flex flex-col gap-4">
+            <!-- Rules Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Discovered Association Rules</h2>
+                    <p class="card-subtitle">Patterns indicating likelihood of products bought together</p>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Antecedent (If Buys)</th>
+                                    <th>Consequent (Also Buys)</th>
+                                    <th class="text-right">Support</th>
+                                    <th class="text-right">Confidence</th>
+                                    <th class="text-right">Lift</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rules-table-body">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4">Click "Run Apriori Engine" to calculate rules.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frequent Itemsets Card -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Frequent Itemsets</h2>
+                    <p class="card-subtitle">Combinations of items purchased together frequently</p>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Itemset Combo</th>
+                                    <th class="text-right">Support Frequency</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsets-table-body">
+                                <tr>
+                                    <td colspan="2" class="text-center py-4">No itemsets computed.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Insights & Recommendations (Right Column) -->
+        <div class="flex flex-col gap-4">
+            <div class="card h-full">
+                <div class="card-header bg-gradient-ai">
+                    <div class="ai-header-wrapper">
+                        <div class="ai-icon-pulse">
+                            <i class="fa-solid fa-wand-magic-sparkles text-violet"></i>
+                        </div>
+                        <div>
+                            <h2 class="card-title text-white">AI-Based Recommendations</h2>
+                            <p class="card-subtitle text-light-muted">Automated business strategy & placements</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="ai-insights-list" id="ai-insights-container">
+                        <div class="text-center py-4 text-muted">
+                            <i class="fa-solid fa-brain fa-2x mb-3 text-violet animate-pulse"></i>
+                            <p>Insights will appear once the Apriori engine compiles the rules database.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+{% endblock %}

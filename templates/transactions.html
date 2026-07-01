@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block page_title %}Transaction Ledger{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header justify-between">
+        <div>
+            <h2 class="card-title">Transactions Log</h2>
+            <p class="card-subtitle">View past transaction logs and register new purchases</p>
+        </div>
+        <button class="btn btn-primary" id="openTxModalBtn">
+            <i class="fa-solid fa-cart-plus"></i>
+            <span>Log Transaction</span>
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Date & Time</th>
+                        <th>Products Purchased</th>
+                        <th class="text-right">Total Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="transactions-table-body">
+                    <tr>
+                        <td colspan="4" class="text-center py-4">
+                            <div class="loader-spinner"></div> Loading transactions history...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Log Transaction -->
+<div class="modal-overlay" id="addTxModal">
+    <div class="modal-box modal-lg">
+        <div class="modal-header">
+            <h3>Record New Transaction</h3>
+            <button class="modal-close" id="closeTxModalBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="addTxForm">
+            <div class="modal-body">
+                <p class="modal-tip"><i class="fa-solid fa-circle-info"></i> Select all products purchased in this shopping trip. Use the search to filter items.</p>
+                
+                <!-- Search bar for products inside transaction modal -->
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="productSearchInput" placeholder="Search products by name or category...">
+                </div>
+
+                <div class="products-checklist-container">
+                    <label class="form-label font-semibold">Select Products <span class="required">*</span></label>
+                    <div class="products-checklist" id="productsChecklist">
+                        <!-- Populated dynamically via JS -->
+                        <div class="text-center py-4 text-muted">Loading checklist items...</div>
+                    </div>
+                </div>
+                
+                <!-- Purchase summary bar -->
+                <div class="tx-summary-bar">
+                    <div class="summary-stat">
+                        <span class="label">Items Selected:</span>
+                        <span class="value" id="selected-count">0</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="label">Estimated Total:</span>
+                        <span class="value text-success" id="selected-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelTxBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="saveTxBtn" disabled>Submit Transaction</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+{% endblock %}

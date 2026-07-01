@@ -1,0 +1,62 @@
+[
+  {
+    "id": "P001",
+    "name": "Whole Milk",
+    "category": "Dairy",
+    "price": 3.49
+  },
+  {
+    "id": "P002",
+    "name": "White Bread",
+    "category": "Bakery",
+    "price": 2.29
+  },
+  {
+    "id": "P003",
+    "name": "Salted Butter",
+    "category": "Dairy",
+    "price": 3.99
+  },
+  {
+    "id": "P004",
+    "name": "Organic Eggs (12pk)",
+    "category": "Dairy",
+    "price": 4.29
+  },
+  {
+    "id": "P005",
+    "name": "Ground Coffee",
+    "category": "Beverages",
+    "price": 7.99
+  },
+  {
+    "id": "P006",
+    "name": "Granulated Sugar",
+    "category": "Pantry",
+    "price": 1.89
+  },
+  {
+    "id": "P007",
+    "name": "Baby Diapers",
+    "category": "Baby Care",
+    "price": 18.99
+  },
+  {
+    "id": "P008",
+    "name": "Craft Beer (6pk)",
+    "category": "Beverages",
+    "price": 11.49
+  },
+  {
+    "id": "P009",
+    "name": "Strawberry Jam",
+    "category": "Pantry",
+    "price": 3.19
+  },
+  {
+    "id": "P010",
+    "name": "Diet Soda (12pk)",
+    "category": "Beverages",
+    "price": 5.99
+  }
+]

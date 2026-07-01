@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block page_title %}Product Catalog{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header justify-between">
+        <div>
+            <h2 class="card-title">Manage Products</h2>
+            <p class="card-subtitle">Create, modify, or archive items in your inventory catalog</p>
+        </div>
+        <button class="btn btn-primary" id="openAddModalBtn">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Product</span>
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="products-table-body">
+                    <tr>
+                        <td colspan="5" class="text-center py-4">
+                            <div class="loader-spinner"></div> Loading product list...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add Product -->
+<div class="modal-overlay" id="addProductModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Add New Product</h3>
+            <button class="modal-close" id="closeAddModalBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="addProductForm">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="add-name">Product Name <span class="required">*</span></label>
+                    <input type="text" id="add-name" required placeholder="e.g. Fresh Apples">
+                </div>
+                <div class="form-group">
+                    <label for="add-category">Category</label>
+                    <select id="add-category">
+                        <option value="Dairy">Dairy</option>
+                        <option value="Bakery">Bakery</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Pantry">Pantry</option>
+                        <option value="Baby Care">Baby Care</option>
+                        <option value="Produce">Produce</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="add-price">Price ($) <span class="required">*</span></label>
+                    <input type="number" id="add-price" step="0.01" min="0.01" required placeholder="0.00">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelAddBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Product</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal: Edit Product -->
+<div class="modal-overlay" id="editProductModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>Edit Product</h3>
+            <button class="modal-close" id="closeEditModalBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="editProductForm">
+            <input type="hidden" id="edit-id">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="edit-name">Product Name <span class="required">*</span></label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-category">Category</label>
+                    <select id="edit-category">
+                        <option value="Dairy">Dairy</option>
+                        <option value="Bakery">Bakery</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Pantry">Pantry</option>
+                        <option value="Baby Care">Baby Care</option>
+                        <option value="Produce">Produce</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-price">Price ($) <span class="required">*</span></label>
+                    <input type="number" id="edit-price" step="0.01" min="0.01" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+{% endblock %}
